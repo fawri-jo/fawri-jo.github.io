@@ -337,7 +337,9 @@ input { display: block; width: 100%; font-family: inherit; font-size: 20px; bord
   var ask = ""; // ضغطة ثانية للتأكيد
   function act(o, id) {
     ask = ""; ver++; saving++; raw = "";
-    call(o, function (r) { saving--; if (!r || !r.ok) { err("لم يُحفظ التغيير. حاول مرة أخرى."); window.scrollTo(0, 0); drawCaps(); return; } refresh(); });
+    var B = $("capl").getElementsByTagName("button"), i; for (i = 0; i < B.length; i++) B[i].disabled = true; // لا ضغطة ثانية قبل الحفظ
+    $("capl").style.opacity = ".5";
+    call(o, function (r) { saving--; $("capl").style.opacity = ""; if (!r || !r.ok) { err("لم يُحفظ التغيير. حاول مرة أخرى."); window.scrollTo(0, 0); drawCaps(); return; } refresh(); });
   }
   function twice(k, cls, label, again, fn) { return btn(cls, ask === k ? again : label, function () { if (ask !== k) { ask = k; drawCaps(); } else fn(); }); }
   function two(p, a, b) { var r = el("div", "row w2"), x = el("span"), y = el("span"); x.appendChild(a); y.appendChild(b); r.appendChild(x); r.appendChild(y); p.appendChild(r); }
