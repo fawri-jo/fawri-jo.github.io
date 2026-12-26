@@ -110,7 +110,7 @@ ol { margin: 8px 0 0; padding: 0 24px 0 0; }
   function bal(q) { return q < 100 ? q + (q >= 3 && q <= 10 ? " قروش" : " قرشاً") : unit(Math.round(q) / 100); }
   function mins(m) { return m < 1 ? "وصل الآن" : m < 60 ? "منذ " + m + (m >= 3 && m <= 10 ? " دقائق" : " دقيقة") : "منذ " + Math.floor(m / 60) + ":" + (m % 60 < 10 ? "0" : "") + (m % 60) + " ساعة"; }
 
-  var token = read("fw_cap"), joined = read("fw_capok") === "1", data = null, raw = "", ver = 0, busy = 0, seen = null, sure = 0, ask = 0;
+  var token = read("fw_cap"), joined = read("fw_capok") === "1", data = null, raw = "", ver = 0, busy = 0, seen = null, sure = 0, ask = 0, flying = 0;
   var iphone = /iP(hone|ad|od)/.test(navigator.userAgent), app = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
 
   function newToken() {
@@ -133,22 +133,26 @@ ol { margin: 8px 0 0; padding: 0 24px 0 0; }
     api({ a: "cap_join", name: name, phone: phone, t: token }, function (r) {
       $("joinb").disabled = false; text($("joinb"), "سجّلني");
       if (!r || !r.ok) { err(r && r.error === "many" ? "محاولات كثيرة. انتظر عشر دقائق." : "لم يتم التسجيل. تأكد من الإنترنت وحاول مرة أخرى."); return; }
-      joined = true; write("fw_capok", "1"); refresh();
+      joined = true; write("fw_capok", "1"); refresh(true);
     });
     return false;
   };
 
   /* التحديث */
-  function refresh() {
-    if (!joined || busy) return;
+  // تحديث واحد في كل مرة: مع بطء الشبكة لا يلغي الجديد ردّ القديم
+  function refresh(force) {
+    var t = new Date().getTime();
+    if (!joined || busy || (!force && flying && t - flying < 27000)) return;
+    flying = t;
     var v = ++ver;
     api({ a: "cap_list", t: token }, function (r) {
       if (v !== ver) return;
+      flying = 0;
       if (r && r.error === "who") { joined = false; write("fw_capok", ""); only("join"); err("انتهى الدخول من هذا الهاتف. سجّل من جديد."); return; }
       if (!r || !r.ok) { text($("sub"), "لا يوجد اتصال. نحاول من جديد..."); return; }
       if (r.me.st !== "مفعّل") {
         text($("sub"), r.me.name);
-        if (r.me.st === "موقوف") hold("حسابك موقوف", "تواصل مع إدارة فوري."); else hold("وصلنا تسجيلك", "تفتح الطلبات هنا تلقائياً بعد الموافقة عليك.");
+        if (r.me.st === "موقوف") hold("حسابك موقوف", "تواصل مع إدارة فوري."); else hold("وصلنا تسجيلك", "تفتح الطلبات هنا تلقائياً بعد الموافقة عليك." + (r.me.code ? " رمزك: " + r.me.code + ". أعطه للإدارة عندما تتصل بك." : ""));
         data = null; raw = ""; return;
       }
       var s = JSON.stringify([r.open, r.mine, r.me, r.today]) + Math.floor(r.now / 6e4), first = !data;
@@ -212,7 +216,7 @@ ol { margin: 8px 0 0; padding: 0 24px 0 0; }
       else err(r && r.error === "taken" ? "لم يعد متاحاً: أخذه كابتن آخر أو أُلغي." : r && r.error === "max" ? "أوصل أحد طلباتك أولاً." : r && r.error === "owed" ? "ادفع العمولة أولاً لتقبل طلبات جديدة." : fail);
       if (data) draw();
       clearTimeout(gone); gone = setTimeout(function () { err(""); }, 7000);
-      refresh();
+      refresh(true);
     });
   }
   var gone = 0; // رسالة الخطأ تختفي وحدها

@@ -487,6 +487,7 @@ var CENTER = [31.9035, 35.9655], MAX_KM = 3.5;
       if ((!r || r.error === "busy") && ++tries < 3) { setTimeout(function () { if (sent === mine) send(); }, 2500); return; }
       tries = 0;
       if (r && r.error === "many") view("أرسلت طلبات كثيرة", "انتظر عشر دقائق ثم حاول مرة أخرى.", false, ["retry", "new"]);
+      else if (r && r.error === "bad") view("لم نستطع تسجيل الطلب", "اضغط «طلب جديد» وراجع البيانات.", false, ["new"]);
       else view("لم يصل طلبك بعد", "تأكد من اتصال الإنترنت، ثم اضغط الزر.", false, ["retry", "new"]);
     });
   }
@@ -502,10 +503,12 @@ var CENTER = [31.9035, 35.9655], MAX_KM = 3.5;
   }
   function mineFrom() { return sent.o.from.split(" + ").length; }
   function stop() { put("fw_sent", null); clearInterval(timer); }
+  var flying = 0;
   function track() {
-    if (!sent || !sent.n || document.hidden) return;
-    var mine = sent;
-    api({ a: "status", id: mine.o.id }, function (r) { if (r && r.ok && sent === mine) draw(r.s, r.cap, r.now - r.t > 6e5, r.old); });
+    var t = new Date().getTime();
+    if (!sent || !sent.n || document.hidden || (flying && t - flying < 27000)) return;
+    var mine = sent; flying = t;
+    api({ a: "status", id: mine.o.id }, function (r) { flying = 0; if (r && r.error === "none" && sent === mine) { stop(); view("لم نجد هذا الطلب", "أرسله من جديد.", false, ["new"]); return; } if (r && r.ok && sent === mine) draw(r.s, r.cap, r.now - r.t > 6e5, r.old); });
   }
   var timer = setInterval(track, 10000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) track(); });

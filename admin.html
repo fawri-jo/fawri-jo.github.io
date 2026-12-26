@@ -167,11 +167,15 @@ input { display: block; width: 100%; font-family: inherit; font-size: 20px; bord
   function open_(o) { return o.s === NEW || o.s === MINE; }
   function login(m) { key = ""; show("main", false); show("login", true); text($("sub"), ""); err(m); }
 
-  function refresh() {
-    if (!key || saving) return;
+  var flying = 0;
+  function refresh(force) {
+    var t = new Date().getTime();
+    if (!key || saving || (!force && flying && t - flying < 27000)) return;
+    flying = t;
     var v = ++ver;
     call({ a: "list" }, function (r) {
       if (v !== ver) return; // في تعديل أحدث من هالرد
+      flying = 0;
       if (r && r.error === "key") { try { localStorage.removeItem("fw_key"); } catch (e) {} login("الرمز غير صحيح. اطلب الرابط من جديد."); return; }
       if (!r || !r.ok) { err("لا يوجد اتصال. قد تكون الأرقام المعروضة قديمة."); return; }
       try { localStorage.setItem("fw_key", key); } catch (e) {}
@@ -198,7 +202,7 @@ input { display: block; width: 100%; font-family: inherit; font-size: 20px; bord
         t.appendChild(btn("", "تراجع", function () { setState(o, NEW); }));
         show("toast", true); toastT = setTimeout(function () { show("toast", false); }, 12000);
       }
-      refresh();
+      refresh(true);
     });
   }
 
@@ -339,7 +343,7 @@ input { display: block; width: 100%; font-family: inherit; font-size: 20px; bord
     ask = ""; ver++; saving++; raw = "";
     var B = $("capl").getElementsByTagName("button"), i; for (i = 0; i < B.length; i++) B[i].disabled = true; // لا ضغطة ثانية قبل الحفظ
     $("capl").style.opacity = ".5";
-    call(o, function (r) { saving--; $("capl").style.opacity = ""; if (!r || !r.ok) { err("لم يُحفظ التغيير. حاول مرة أخرى."); window.scrollTo(0, 0); drawCaps(); return; } refresh(); });
+    call(o, function (r) { saving--; $("capl").style.opacity = ""; if (!r || !r.ok) { err("لم يُحفظ التغيير. حاول مرة أخرى."); window.scrollTo(0, 0); drawCaps(); return; } refresh(true); });
   }
   function twice(k, cls, label, again, fn) { return btn(cls, ask === k ? again : label, function () { if (ask !== k) { ask = k; drawCaps(); } else fn(); }); }
   function two(p, a, b) { var r = el("div", "row w2"), x = el("span"), y = el("span"); x.appendChild(a); y.appendChild(b); r.appendChild(x); r.appendChild(y); p.appendChild(r); }
@@ -354,11 +358,11 @@ input { display: block; width: 100%; font-family: inherit; font-size: 20px; bord
       var d = el("div", "card"), p = el("p", "line"), t = el("a", "", c.phone); t.href = "tel:" + c.phone;
       d.appendChild(el("p", "capt", c.name)); p.appendChild(t); d.appendChild(p);
       if (c.dev) {
-        d.appendChild(el("p", "tag", "يطلب الدخول من هاتف جديد. اتصل به وتأكد أنه هو قبل الموافقة."));
+        d.appendChild(el("p", "tag", "يطلب الدخول من هاتف جديد. اتصل به واسأله عن الرمز، ولا توافق إلا إذا قال: " + c.code));
         two(d, btn("done", "موافق", function () { act({ a: "cap_set", id: c.id, st: "مفعّل", dev: 1 }); }), btn("done no2", "رفض", function () { act({ a: "cap_set", id: c.id, st: "موقوف", dev: 1 }); }));
       }
       if (c.st === "بانتظار الموافقة") {
-        d.appendChild(el("p", "tag", "كابتن جديد ينتظر موافقتك."));
+        d.appendChild(el("p", "tag", "كابتن جديد ينتظر موافقتك. الرمز الظاهر عنده: " + c.code));
         two(d, btn("done", "قبول", function () { act({ a: "cap_set", id: c.id, st: "مفعّل" }); }), btn("done no2", "رفض", function () { act({ a: "cap_set", id: c.id, st: "موقوف" }); }));
       } else {
         d.appendChild(el("p", "owe" + (c.owed >= limit ? " late" : ""), "عليه " + jd(c.owed)));
