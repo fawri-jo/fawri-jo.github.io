@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#c8f135">
+<meta name="apple-mobile-web-app-title" content="كباتن فوري">
+<title>كباتن فوري</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest-captain.json">
+<style>
+@font-face { font-family: Baloo; font-weight: 400 800; font-display: swap; src: url(font-la.woff2) format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+2013-2026; }
+@font-face { font-family: Baloo; font-weight: 400 800; font-display: swap; src: url(font-ar.woff2) format("woff2"); unicode-range: U+60C-6FF, U+FB51-FEFA; }
+* { -webkit-box-sizing: border-box; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f6; color: #1d2b45; font-family: Baloo, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 19px; line-height: 1.5; }
+.hide { display: none !important; }
+p, h1, h2 { margin: 0; }
+.top { background: #c8f135; padding: 14px; }
+.in, .wrap { max-width: 540px; margin: 0 auto; }
+.wrap { padding: 12px 12px 48px; }
+h1 { font-size: 28px; font-weight: 800; line-height: 1.3; }
+.top p { font-size: 17px; }
+h2 { font-size: 22px; font-weight: 800; line-height: 1.4; margin: 18px 4px 8px; }
+.card { background: #fff; border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+.mine { border: 3px solid #0f7a45; }
+.from { font-size: 24px; font-weight: 700; line-height: 1.35; word-wrap: break-word; }
+.what { white-space: pre-line; word-wrap: break-word; margin: 4px 0; }
+.mut { color: #46536b; font-size: 17px; }
+.fee { float: left; background: #f3fcd4; border-radius: 12px; padding: 2px 12px; margin-right: 8px; font-size: 19px; font-weight: 700; }
+button, .btn { display: block; width: 100%; min-height: 54px; font-family: inherit; font-size: 20px; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; border: 2px solid #1d2b45; border-radius: 16px; padding: 10px 6px; margin: 8px 0 0; background: #fff; color: #1d2b45; cursor: pointer; -webkit-appearance: none; appearance: none; }
+button:focus, .btn:focus { outline: 3px solid #1d2b45; outline-offset: 2px; }
+button:focus:not(:focus-visible), .btn:focus:not(:focus-visible) { outline: none; }
+.go { background: #0f7a45; border-color: #0f7a45; color: #fff; font-size: 25px; min-height: 66px; }
+button:disabled { opacity: .55; }
+.row { margin: 0 -4px; }
+.row:after { content: ""; display: table; clear: both; }
+.row > span { float: right; width: 50%; padding: 0 4px; }
+.row.w3 > span { width: 33.33%; }
+.msg { border-radius: 14px; padding: 10px 14px; margin: 0 0 10px; font-size: 18px; }
+.err { background: #fde4df; color: #8c1d0c; font-weight: 700; }
+.warn { background: #fff0c4; color: #5a4100; }
+.link { border: 0; background: none; text-decoration: underline; font-weight: 400; font-size: 17px; min-height: 44px; }
+label { display: block; font-size: 22px; font-weight: 700; margin: 12px 0 6px; }
+input { display: block; width: 100%; font-family: inherit; font-size: 20px; color: #1d2b45; background: #f6f8fb; border: 2px solid #8c98ac; border-radius: 14px; padding: 11px 14px; margin: 0; -webkit-appearance: none; appearance: none; }
+input:focus { background: #fff; border-color: #1d2b45; outline: 3px solid #c8f135; }
+input[type=tel] { direction: ltr; text-align: right; }
+.tag { background: #fff0c4; color: #5a4100; border-radius: 12px; padding: 8px 12px; margin: 10px 0 0; }
+.center { text-align: center; padding: 26px 18px; }
+.center b { display: block; font-size: 26px; line-height: 1.35; margin-bottom: 6px; }
+.meter { height: 12px; background: #e3e8f0; border-radius: 6px; margin: 8px 0 4px; overflow: hidden; }
+.meter i { display: block; height: 12px; background: #0f7a45; border-radius: 6px; }
+.meter .full { background: #b3261e; }
+ol { margin: 8px 0 0; padding: 0 24px 0 0; }
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><h1>كباتن فوري</h1><p id="sub" role="status">توصيل بدينار، والطلب لأول من يقبله</p></div></div>
+<div class="wrap">
+  <div id="msg" class="msg err hide" role="alert"></div>
+
+  <div id="ios" class="card hide">
+    <b class="from">أضف الصفحة إلى هاتفك أولاً</b>
+    <p>على الآيفون، لا تصلك إشعارات الطلبات إلا بهذه الطريقة:</p>
+    <ol><li>افتح هذه الصفحة في Safari</li><li>اضغط زر المشاركة</li><li>اختر «إضافة إلى الشاشة الرئيسية»</li><li>افتح «كباتن فوري» من الشاشة وسجّل هناك</li></ol>
+    <button type="button" id="skip" class="link">المتابعة هنا دون إشعارات</button>
+  </div>
+
+  <form id="join" class="card hide" novalidate>
+    <b class="from">سجّل مرة واحدة</b>
+    <p class="mut">عندما تقبل طلباً، يظهر اسمك ورقمك للزبون.</p>
+    <label for="name">اسمك</label>
+    <input id="name" type="text" maxlength="40" autocomplete="name">
+    <label for="phone">رقم هاتفك</label>
+    <input id="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="07XXXXXXXX">
+    <button type="submit" id="joinb" class="go">سجّلني</button>
+  </form>
+
+  <div id="hold" class="card center hide"><b id="holdt"></b><p id="holdp"></p></div>
+
+  <div id="main" class="hide">
+    <button type="button" id="push" class="go hide" style="margin:0 0 12px">فعّل إشعارات الطلبات</button>
+    <div id="lock" class="msg err hide"></div>
+    <div id="mine"></div>
+    <h2 id="opent"></h2>
+    <div id="open"></div>
+    <div class="card"><p id="bal" class="from"></p><div class="meter"><i id="bar"></i></div><p id="baln" class="mut"></p></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function show(id, on) { var e = $(id); e.className = e.className.replace(/\s*\bhide\b/g, "") + (on ? "" : " hide"); }
+  function el(tag, cls, s) { var e = document.createElement(tag); if (cls) e.className = cls; if (s != null) e.appendChild(document.createTextNode(s)); return e; }
+  function text(e, s) { e.innerHTML = ""; e.appendChild(document.createTextNode(s)); }
+  function btn(cls, s, fn) { var b = el("button", cls, s); b.type = "button"; b.onclick = fn; return b; }
+  function err(s) { text($("msg"), s || ""); show("msg", !!s); if (s) window.scrollTo(0, 0); }
+  function read(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function digits(s) { return String(s || "").replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; }).replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; }).replace(/\D/g, ""); }
+  function jo(s) { var d = digits(s).replace(/^00/, "").replace(/^962/, "").replace(/^0/, ""); return /^7[789]\d{7}$/.test(d) ? "0" + d : ""; }
+  function unit(v) { return v === 1 ? "دينار" : v === 2 ? "ديناران" : v + (v >= 3 && v <= 10 && v % 1 === 0 ? " دنانير" : " دينار"); }
+  function jd(v) { return v === 1.5 ? "دينار ونصف" : unit(v); }
+  function bal(q) { return q < 100 ? q + (q >= 3 && q <= 10 ? " قروش" : " قرشاً") : unit(Math.round(q) / 100); }
+  function mins(m) { return m < 1 ? "وصل الآن" : m < 60 ? "منذ " + m + (m >= 3 && m <= 10 ? " دقائق" : " دقيقة") : "منذ " + Math.floor(m / 60) + ":" + (m % 60 < 10 ? "0" : "") + (m % 60) + " ساعة"; }
+
+  var token = read("fw_cap"), joined = read("fw_capok") === "1", data = null, raw = "", ver = 0, busy = 0, seen = null, sure = 0, ask = 0;
+  var iphone = /iP(hone|ad|od)/.test(navigator.userAgent), app = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+
+  function newToken() {
+    var s = "", a, i, c = window.crypto || window.msCrypto;
+    a = new Uint8Array(20); c.getRandomValues(a);
+    for (i = 0; i < a.length; i++) s += (a[i] < 16 ? "0" : "") + a[i].toString(16);
+    return s;
+  }
+  function only(id) { var a = ["ios", "join", "hold", "main"]; for (var i = 0; i < a.length; i++) show(a[i], a[i] === id); }
+  function hold(t, p) { only("hold"); text($("holdt"), t); text($("holdp"), p); }
+
+  /* التسجيل */
+  $("skip").onclick = function () { only("join"); };
+  $("join").onsubmit = function () {
+    var name = $("name").value.replace(/^\s+|\s+$/g, ""), phone = jo($("phone").value);
+    if (name.length < 2) { err("اكتب اسمك"); return false; }
+    if (!phone) { err("الرقم غير مكتمل. يجب أن يبدأ بـ 07 ويتكون من 10 أرقام"); return false; }
+    err(""); $("joinb").disabled = true; text($("joinb"), "جارٍ التسجيل...");
+    if (!token) { token = newToken(); write("fw_cap", token); }
+    api({ a: "cap_join", name: name, phone: phone, t: token }, function (r) {
+      $("joinb").disabled = false; text($("joinb"), "سجّلني");
+      if (!r || !r.ok) { err(r && r.error === "many" ? "محاولات كثيرة. انتظر عشر دقائق." : "لم يتم التسجيل. تأكد من الإنترنت وحاول مرة أخرى."); return; }
+      joined = true; write("fw_capok", "1"); refresh();
+    });
+    return false;
+  };
+
+  /* التحديث */
+  function refresh() {
+    if (!joined || busy) return;
+    var v = ++ver;
+    api({ a: "cap_list", t: token }, function (r) {
+      if (v !== ver) return;
+      if (r && r.error === "who") { joined = false; write("fw_capok", ""); only("join"); err("انتهى الدخول من هذا الهاتف. سجّل من جديد."); return; }
+      if (!r || !r.ok) { text($("sub"), "لا يوجد اتصال. نحاول من جديد..."); return; }
+      if (r.me.st !== "مفعّل") {
+        text($("sub"), r.me.name);
+        if (r.me.st === "موقوف") hold("حسابك موقوف", "تواصل مع إدارة فوري."); else hold("وصلنا تسجيلك", "تفتح الطلبات هنا تلقائياً بعد الموافقة عليك.");
+        data = null; raw = ""; return;
+      }
+      var s = JSON.stringify([r.open, r.mine, r.me, r.today]) + Math.floor(r.now / 6e4), first = !data;
+      data = r; ringNew(); if (s !== raw) { raw = s; draw(); }
+      if (first) startPush();
+    });
+  }
+
+  function link(p, label, href) { var s = el("span"), a = el("a", "btn", label); a.href = href; s.appendChild(a); p.appendChild(s); }
+  function draw() {
+    var i, d = data, me = d.me, full = me.owed >= me.limit, M = $("mine"), O = $("open");
+    only("main"); text($("sub"), me.name + (d.today ? "، أوصلت اليوم " + d.today : ""));
+    M.innerHTML = ""; O.innerHTML = "";
+    if (d.mine.length) M.appendChild(el("h2", "", "طلباتك الآن"));
+    for (i = 0; i < d.mine.length; i++) (function (o) {
+      var c = el("div", "card mine"), r = el("div", "row" + (o.map ? " w3" : ""));
+      c.appendChild(el("span", "fee", jd(o.fee))); c.appendChild(el("p", "mut", "طلب رقم " + o.n));
+      c.appendChild(el("p", "from", "من " + o.from)); c.appendChild(el("p", "what", o.what));
+      c.appendChild(el("p", "", "إلى: " + (o.addr || "حسب الخريطة"))); c.appendChild(el("p", "", "هاتف الزبون: " + o.phone));
+      link(r, "اتصل", "tel:" + o.phone);
+      link(r, "واتساب", "https://wa.me/962" + o.phone.slice(1) + "?text=" + encodeURIComponent("مرحباً، أنا الكابتن " + me.name + " من فوري. استلمت طلبك رقم " + o.n + "."));
+      if (o.map) link(r, "الخريطة", "https://maps.google.com/?q=" + o.map);
+      c.appendChild(r);
+      c.appendChild(btn("go", sure === o.n ? "اضغط مرة أخرى للتأكيد" : "تم التوصيل", function () {
+        if (sure !== o.n) { sure = o.n; draw(); setTimeout(function () { if (sure === o.n) { sure = 0; draw(); } }, 5000); return; }
+        this.disabled = true; sure = 0; send({ a: "cap_done", n: o.n }, "لم يُحفظ. حاول مرة أخرى.");
+      }));
+      if (o.issue) c.appendChild(el("p", "tag", "أبلغت الإدارة: " + o.issue + ". تنتهي المشكلة من عندك بعد ردها."));
+      else if (ask !== o.n) c.appendChild(btn("link", "عندي مشكلة في الطلب", function () { ask = o.n; draw(); }));
+      else {
+        var why = ["الزبون ألغى الطلب", "الزبون لا يرد", "لا أستطيع التوصيل"], k;
+        c.appendChild(el("p", "tag", "ما المشكلة؟ تصل إلى الإدارة، وإن أُلغي الطلب لا تُحسب عليك عمولة."));
+        for (k = 0; k < why.length; k++) (function (w) { c.appendChild(btn("", w, function () { ask = 0; send({ a: "cap_issue", n: o.n, why: w }, "لم تصل. حاول مرة أخرى."); })); })(why[k]);
+        c.appendChild(btn("link", "رجوع", function () { ask = 0; draw(); }));
+      }
+      M.appendChild(c);
+    })(d.mine[i]);
+
+    var many = d.mine.length >= me.max;
+    show("lock", full || many); $("lock").className = "msg " + (full ? "err" : many ? "warn" : "err hide");
+    text($("lock"), !full ? "معك " + me.max + " طلبات. أوصل واحداً منها لتقبل غيره." : "وصل رصيد العمولة إلى " + bal(me.owed) + ". ادفعه لتقبل طلبات جديدة.");
+    text($("opent"), d.open.length ? "طلبات متاحة (" + d.open.length + ")" : "طلبات متاحة");
+    if (!d.open.length) O.appendChild(el("div", "card center", "لا توجد طلبات الآن. اترك الصفحة مفتوحة ونُسمعك صوتاً عند وصول طلب."));
+    for (i = d.open.length - 1; i >= 0; i--) (function (o) {
+      var c = el("div", "card"), b;
+      c.appendChild(el("span", "fee", jd(o.fee))); c.appendChild(el("p", "mut", "طلب رقم " + o.n + "، " + mins(Math.max(0, Math.floor((d.now - o.t) / 6e4)))));
+      c.appendChild(el("p", "from", "من " + o.from)); c.appendChild(el("p", "", "إلى: " + o.to)); c.appendChild(el("p", "what", o.what));
+      b = btn("go", "قبول الطلب", function () { b.disabled = true; text(b, "لحظة..."); send({ a: "cap_take", n: o.n }, "لم يتم القبول. حاول مرة أخرى."); });
+      b.disabled = full || many; c.appendChild(b); O.appendChild(c);
+    })(d.open[i]);
+
+    text($("bal"), me.owed > 0 ? "عليك " + bal(me.owed) : "لا عمولة عليك");
+    text($("baln"), "عمولة كل طلب " + bal(me.per) + ". عند " + bal(me.limit) + " يتوقف القبول حتى تدفع.");
+    $("bar").style.width = Math.max(0, Math.min(100, me.owed / me.limit * 100)) + "%"; $("bar").className = full ? "full" : "";
+  }
+  function send(o, fail) {
+    o.t = token; busy++; ver++;
+    api(o, function (r) {
+      busy--; raw = "";
+      if (r && r.ok) { err(""); if (r.order) { window.scrollTo(0, 0); if (navigator.vibrate) navigator.vibrate(80); } }
+      else err(r && r.error === "taken" ? "لم يعد متاحاً: أخذه كابتن آخر أو أُلغي." : r && r.error === "max" ? "أوصل أحد طلباتك أولاً." : r && r.error === "owed" ? "ادفع العمولة أولاً لتقبل طلبات جديدة." : fail);
+      if (data) draw();
+      clearTimeout(gone); gone = setTimeout(function () { err(""); }, 7000);
+      refresh();
+    });
+  }
+  var gone = 0; // رسالة الخطأ تختفي وحدها
+
+  /* صوت عند وصول طلب والصفحة مفتوحة */
+  var audio = null;
+  document.addEventListener("click", function () { try { var A = window.AudioContext || window.webkitAudioContext; if (!audio && A) audio = new A(); if (audio && audio.resume) audio.resume(); } catch (e) {} });
+  function ringNew() {
+    var now = {}, fresh = 0, i;
+    for (i = 0; i < data.open.length; i++) { now[data.open[i].n] = 1; if (seen && !seen[data.open[i].n]) fresh++; }
+    seen = now; document.title = (data.open.length ? "(" + data.open.length + ") " : "") + "كباتن فوري";
+    if (!fresh) return;
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+    try {
+      for (i = 0; i < 3; i++) {
+        var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.28;
+        o.frequency.value = i === 1 ? 1100 : 880; g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.01, t + 0.24);
+        o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.25);
+      }
+    } catch (e) {}
+  }
+
+  /* الإشعارات والهاتف مغلق: عبر OneSignal، وتعمل بعد وضع push في config.js */
+  function startPush() {
+    if (!CONFIG.push || !("serviceWorker" in navigator)) return;
+    var s = document.createElement("script"); s.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; s.defer = true; document.head.appendChild(s);
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OS) {
+      return OS.init({ appId: CONFIG.push }).then(function () { return OS.login(data.me.id); }).then(function () {
+        function state() { show("push", OS.Notifications.isPushSupported() && !OS.User.PushSubscription.optedIn); }
+        state(); OS.User.PushSubscription.addEventListener("change", state);
+        $("push").onclick = function () { OS.User.PushSubscription.optIn(); };
+      });
+    });
+  }
+
+  if (joined && token) { hold("جارٍ التحميل...", ""); refresh(); }
+  else only(iphone && !app ? "ios" : "join");
+  setInterval(function () { if (!document.hidden) refresh(); }, 12000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+})();
+</script>
+</body>
+</html>
